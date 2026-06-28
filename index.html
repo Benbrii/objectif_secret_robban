@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>VOUS AVEZ 1 NOUVEAU MESSAGE</title>
+  <style>
+    body {
+      background-color: black;
+      color: #ffad43;
+      font-family: "Courier New", Courier, monospace;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .container::-webkit-scrollbar-thumb {
+  background: #ffad43;
+  border-radius: 16px;
+  box-shadow: 0 0 8px #ffad43;
+}
+    .container {
+  border: 2px solid #ffad43;
+  padding: 20px;
+  width: 90%;
+  max-width: 1100px;
+  height: 650px; /* hauteur fixe */
+  box-shadow: 0 0 20px #ffad43, inset 0 0 10px #ffad43;
+  border-radius: 10px;
+  text-align: left;
+  overflow-y: auto; /* ajout d’une scrollbar si texte trop long */
+}
+
+    .blink {
+      animation: blink 1s step-start infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+    #terminal {
+      white-space: pre-wrap;
+      font-size: 20px;
+      line-height: 1.4em;
+    }
+    #start-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: black;
+      border: 2px solid #ffad43;
+      color: #ffad43;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 22px;
+      padding: 15px 30px;
+      cursor: pointer;
+      border-radius: 8px;
+      text-shadow: 0 0 5px #ffad43;
+    }
+    #start-btn:hover {
+      background: #003300;
+    }
+  </style>
+</head>
+<body>
+  <!-- Bouton pour lancer l’expérience -->
+  <button id="start-btn">OUVRIR LE MESSAGE</button>
+
+  <!-- Conteneur terminal -->
+  <div class="container">
+    <div id="terminal"></div>
+  </div>
+
+  <script>
+  const text = `
+>> RECEPTION D'UN MESSAGE CONFIDENTIEL
+>> PROTOTYPAGE DE L'INTERFACE 
+>> INITIALISATION EN COURS...
+>> VERIFICATION DES DROITS D'ACCES
+>> . . .
+>> . . .
+>> ACCÈS AUTORISÉ
+>> AUTHENTIFICATION DE L'EMETTEUR: TON POTE FARBRAS
+>> SUJET: OBJECTIF SECRET
+>> . . .
+>> TRANSCRIPTION DU MESSAGE
+>> . . .
+>> Salut Robban, c'est Jago.
+>> . . .
+>> Bon, comme tu l'as vite compris, je me suis fais viré et c'est toi qui prend le relais d'ingénieur de classe 1 dans l'équipe A.
+>> On se connaît depuis un moment, tu dois te demander pourquoi je me suis fais viré, nan ? Bah moi aussi...
+>> Du jour au lendemain, BOOM comme ça. On est des pions, tu étais le premier à le dire et on aurai tous dû t'écouter.
+>> Le taff dans les mégavents, tu le connais déjà. Te connaissant, tu penses que tu vas t'ennuyer mais depuis l'apparition
+>> de ce truc immonde et visqueux qui pousse en bas, tu auras du fil à retordre.
+>> En tout cas, l'équipe B et C n'en peuvent plus, c'est pour ça que l'équipe A est appelé.
+>> . . .
+>> Bref, moi je repars dans une autre colonie minière. On se croisera sans doute plus jamais. Alors ceci est un adieu.
+>> . . .
+>> Ciao Robban, change rien et reste comme tu es, grande gueule d'ingénieur !
+>> . . .
+>> . . .
+>> FIN DE TRANSMISSION
+`;
+
+  const terminal = document.getElementById("terminal");
+  const startBtn = document.getElementById("start-btn");
+
+  let i = 0;
+
+  function typeWriter() {
+    if (i < text.length) {
+      terminal.textContent += text.charAt(i);
+      i++;
+
+      // délai aléatoire plus court → entre 15ms et 80ms
+      const delay = Math.floor(Math.random() * (60 - 15 + 1)) + 15;
+      setTimeout(typeWriter, delay);
+
+    } else {
+      terminal.innerHTML += '<span class="blink">█</span>';
+    }
+  }
+
+  startBtn.addEventListener("click", () => {
+  startBtn.style.display = "none";
+  typeWriter();
+});
+</script>
+
+</body>
+</html>
+
+
